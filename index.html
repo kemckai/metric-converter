@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metric ⇄ US Customary Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Metric ⇄ US Customary Converter</h1>
+            <p class="subtitle">Quick, accurate conversions with reference tables</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="length">Length</button>
+            <button class="tab-button" data-tab="weight">Weight</button>
+            <button class="tab-button" data-tab="temperature">Temperature</button>
+            <button class="tab-button" data-tab="volume">Volume</button>
+            <button class="tab-button" data-tab="speed">Speed</button>
+        </div>
+
+        <!-- Length Converter -->
+        <div class="tab-content active" id="length">
+            <div class="converter-section">
+                <h2>Length Converter</h2>
+                <div class="converter-input">
+                    <input type="number" id="length-input" placeholder="Enter value" step="any">
+                    <select id="length-from">
+                        <option value="cm">Centimeters (cm)</option>
+                        <option value="m">Meters (m)</option>
+                        <option value="km">Kilometers (km)</option>
+                        <option value="in">Inches (in)</option>
+                        <option value="ft">Feet (ft)</option>
+                        <option value="yd">Yards (yd)</option>
+                        <option value="mi">Miles (mi)</option>
+                    </select>
+                    <span class="arrow">→</span>
+                    <input type="number" id="length-output" placeholder="Result" readonly>
+                    <select id="length-to">
+                        <option value="in">Inches (in)</option>
+                        <option value="ft">Feet (ft)</option>
+                        <option value="yd">Yards (yd)</option>
+                        <option value="mi">Miles (mi)</option>
+                        <option value="cm">Centimeters (cm)</option>
+                        <option value="m">Meters (m)</option>
+                        <option value="km">Kilometers (km)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="reference-section">
+                <h3>Quick Reference</h3>
+                <div class="reference-tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric → US</th>
+                                <th>US → Metric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 cm ≈ 0.39 inches</td><td>1 inch = 2.54 cm</td></tr>
+                            <tr><td>1 m ≈ 3.28 feet</td><td>1 foot = 30.48 cm</td></tr>
+                            <tr><td>1 m ≈ 1.09 yards</td><td>1 yard = 0.91 m</td></tr>
+                            <tr><td>1 km ≈ 0.62 miles</td><td>1 mile = 1.61 km</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="examples">
+                    <h4>Human-Scale Examples:</h4>
+                    <ul>
+                        <li><strong>Your height:</strong> 5'7" = ~170 cm</li>
+                        <li><strong>Walking distance:</strong> 5 miles = ~8 km</li>
+                        <li><strong>Room size:</strong> 12×15 ft = ~3.7×4.6 m</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weight Converter -->
+        <div class="tab-content" id="weight">
+            <div class="converter-section">
+                <h2>Weight/Mass Converter</h2>
+                <div class="converter-input">
+                    <input type="number" id="weight-input" placeholder="Enter value" step="any">
+                    <select id="weight-from">
+                        <option value="g">Grams (g)</option>
+                        <option value="kg">Kilograms (kg)</option>
+                        <option value="oz">Ounces (oz)</option>
+                        <option value="lb">Pounds (lb)</option>
+                    </select>
+                    <span class="arrow">→</span>
+                    <input type="number" id="weight-output" placeholder="Result" readonly>
+                    <select id="weight-to">
+                        <option value="oz">Ounces (oz)</option>
+                        <option value="lb">Pounds (lb)</option>
+                        <option value="g">Grams (g)</option>
+                        <option value="kg">Kilograms (kg)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="reference-section">
+                <h3>Quick Reference</h3>
+                <div class="reference-tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric → US</th>
+                                <th>US → Metric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 gram ≈ 0.035 ounces</td><td>1 ounce ≈ 28.35 grams</td></tr>
+                            <tr><td>1 kg ≈ 2.2 pounds</td><td>1 pound ≈ 0.45 kg</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="examples">
+                    <h4>Everyday Examples:</h4>
+                    <ul>
+                        <li><strong>Person:</strong> 150 lbs = ~68 kg</li>
+                        <li><strong>Package:</strong> 5 lbs = ~2.27 kg</li>
+                        <li><strong>Butter stick:</strong> 4 oz = ~113 g</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Temperature Converter -->
+        <div class="tab-content" id="temperature">
+            <div class="converter-section">
+                <h2>Temperature Converter</h2>
+                <div class="converter-input">
+                    <input type="number" id="temp-input" placeholder="Enter value" step="any">
+                    <select id="temp-from">
+                        <option value="C">Celsius (°C)</option>
+                        <option value="F">Fahrenheit (°F)</option>
+                    </select>
+                    <span class="arrow">→</span>
+                    <input type="number" id="temp-output" placeholder="Result" readonly>
+                    <select id="temp-to">
+                        <option value="F">Fahrenheit (°F)</option>
+                        <option value="C">Celsius (°C)</option>
+                    </select>
+                </div>
+                <div class="formula-info">
+                    <p><strong>Formulas:</strong></p>
+                    <ul>
+                        <li>°F to °C: <code>(°F - 32) × 5/9</code></li>
+                        <li>°C to °F: <code>(°C × 9/5) + 32</code></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="reference-section">
+                <h3>Key Temperatures</h3>
+                <div class="reference-tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Situation</th>
+                                <th>°F</th>
+                                <th>°C</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Water freezes</td><td>32°F</td><td>0°C</td></tr>
+                            <tr><td>Room temp</td><td>68–72°F</td><td>20–22°C</td></tr>
+                            <tr><td>Human body</td><td>98.6°F</td><td>37°C</td></tr>
+                            <tr><td>Water boils</td><td>212°F</td><td>100°C</td></tr>
+                            <tr><td>Hot day</td><td>90°F</td><td>32°C</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tips">
+                    <h4>Quick Mental Trick:</h4>
+                    <p><strong>°F → °C:</strong> Subtract 30, then halve <em>(approximate but handy)</em><br>
+                    Example: 70°F → 70-30=40 → 40/2=20°C (actual: 21°C)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Volume Converter -->
+        <div class="tab-content" id="volume">
+            <div class="converter-section">
+                <h2>Volume Converter</h2>
+                <div class="converter-input">
+                    <input type="number" id="volume-input" placeholder="Enter value" step="any">
+                    <select id="volume-from">
+                        <option value="ml">Milliliters (ml)</option>
+                        <option value="l">Liters (l)</option>
+                        <option value="tsp">Teaspoons (tsp)</option>
+                        <option value="tbsp">Tablespoons (tbsp)</option>
+                        <option value="cup">Cups (cup)</option>
+                        <option value="floz">Fluid Ounces (fl oz)</option>
+                        <option value="qt">Quarts (qt)</option>
+                    </select>
+                    <span class="arrow">→</span>
+                    <input type="number" id="volume-output" placeholder="Result" readonly>
+                    <select id="volume-to">
+                        <option value="floz">Fluid Ounces (fl oz)</option>
+                        <option value="cup">Cups (cup)</option>
+                        <option value="qt">Quarts (qt)</option>
+                        <option value="ml">Milliliters (ml)</option>
+                        <option value="l">Liters (l)</option>
+                        <option value="tsp">Teaspoons (tsp)</option>
+                        <option value="tbsp">Tablespoons (tbsp)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="reference-section">
+                <h3>Quick Reference</h3>
+                <div class="reference-tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric → US</th>
+                                <th>US → Metric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 liter ≈ 1.06 quarts</td><td>1 quart ≈ 0.95 liters</td></tr>
+                            <tr><td>1 liter ≈ 4.23 cups</td><td>1 cup ≈ 0.24 liters</td></tr>
+                            <tr><td>1 ml ≈ 0.034 fl oz</td><td>1 fl oz ≈ 29.6 ml</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="examples">
+                    <h4>Cooking Equivalents (MEMORIZE THESE!):</h4>
+                    <ul>
+                        <li><strong>1 tablespoon</strong> = 15 ml</li>
+                        <li><strong>1 teaspoon</strong> = 5 ml</li>
+                        <li><strong>1 cup</strong> = 240 ml</li>
+                        <li><strong>1 liter</strong> ≈ 4¼ cups</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speed Converter -->
+        <div class="tab-content" id="speed">
+            <div class="converter-section">
+                <h2>Speed Converter</h2>
+                <div class="converter-input">
+                    <input type="number" id="speed-input" placeholder="Enter value" step="any">
+                    <select id="speed-from">
+                        <option value="kmh">Kilometers per hour (km/h)</option>
+                        <option value="mph">Miles per hour (mph)</option>
+                    </select>
+                    <span class="arrow">→</span>
+                    <input type="number" id="speed-output" placeholder="Result" readonly>
+                    <select id="speed-to">
+                        <option value="mph">Miles per hour (mph)</option>
+                        <option value="kmh">Kilometers per hour (km/h)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="reference-section">
+                <h3>Quick Reference</h3>
+                <div class="reference-tables">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Conversion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 km/h ≈ 0.62 mph</td></tr>
+                            <tr><td>1 mph ≈ 1.61 km/h</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="examples">
+                    <h4>Speed Limits (Approx):</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>US Sign</th>
+                                <th>Metric Equivalent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>25 mph</td><td>40 km/h</td></tr>
+                            <tr><td>55 mph</td><td>88 km/h</td></tr>
+                            <tr><td>70 mph</td><td>113 km/h</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="tips-section">
+                <h3>🛠️ DIY Conversion Tricks</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>Thumb Rules for Mental Math:</h4>
+                        <ul>
+                            <li><strong>Miles to km:</strong> Multiply by 1.6 (or add half + 10%)</li>
+                            <li><strong>Feet to meters:</strong> Divide by 3 (rough but useful)</li>
+                            <li><strong>Pounds to kg:</strong> Divide by 2, subtract 10%</li>
+                        </ul>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Body References:</h4>
+                        <ul>
+                            <li><strong>Your stride:</strong> ~2.5 ft = ~0.76 m</li>
+                            <li><strong>Your wingspan:</strong> ~your height</li>
+                            <li><strong>Your thumb width:</strong> ~1 inch = 2.54 cm</li>
+                        </ul>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Common Product Sizes:</h4>
+                        <ul>
+                            <li><strong>Soda can:</strong> 12 fl oz = 355 ml</li>
+                            <li><strong>Wine bottle:</strong> 750 ml = 25.4 fl oz</li>
+                            <li><strong>Paper:</strong> Letter size = 8.5×11 in = 21.6×27.9 cm</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
